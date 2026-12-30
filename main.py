@@ -25,14 +25,14 @@ intents = discord.Intents.default()
 intents.message_content = True
 bot = commands.Bot(command_prefix='!', intents=intents)
 
-# 你的兩個備份頻道 ID
-ALL_BACKUP_CHANNEL_ID = 1507818841535217519
-DELETED_LOG_CHANNEL_ID = 1507818888459862073
+# 已填入你最新複製的正確頻道 ID
+ALL_BACKUP_CHANNEL_ID = 1587810841535717519
+DELETED_LOG_CHANNEL_ID = 1587810884598628373
 
 # 記憶體暫存區（最多保留最近 50 則附件訊息）
 file_cache = OrderedDict()
 MAX_CACHE_SIZE = 50
-# 單一檔案大小上限：20MB（防止免費主機記憶體溢位，也符合 Discord 免費上傳上限）
+# 單一檔案大小上限：20MB
 MAX_FILE_SIZE = 20 * 1024 * 1024
 
 @bot.event
@@ -53,7 +53,6 @@ async def on_message(message):
     cached_files = []
 
     for attachment in message.attachments:
-      # 檢查檔案大小是否超過 20MB
       if attachment.size > MAX_FILE_SIZE:
         print(f'檔案過大略過：{attachment.filename} ({attachment.size} bytes)', flush=True)
         continue
